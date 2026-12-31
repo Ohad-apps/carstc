@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>RC World — Open World RC Car Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topBar">
+    <div id="topBarLeft">
+      <div id="logo">
+        <div id="logoMark">RC</div>
+        <span id="gameTitle">RC World</span>
+      </div>
+    </div>
+    <div id="topBarCenter">
+      <div id="hudStats">
+        <div class="hudItem">
+          <span class="hudLabel">Speed</span>
+          <span id="hudSpeed" class="hudValue">0 km/h</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">RPM</span>
+          <span id="hudRpm" class="hudValue">0</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">Gear</span>
+          <span id="hudGear" class="hudValue">N</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">Surface</span>
+          <span id="hudSurface" class="hudValue">Asphalt</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">Lap</span>
+          <span id="hudLap" class="hudValue">0</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">Best</span>
+          <span id="hudBestLap" class="hudValue">--:--.---</span>
+        </div>
+        <div class="hudItem">
+          <span class="hudLabel">Pos</span>
+          <span id="hudPosition" class="hudValue">1/4</span>
+        </div>
+      </div>
+    </div>
+    <div id="topBarRight">
+      <button id="btnPause" class="iconBtn" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <button id="btnCamera" class="iconBtn" aria-label="Camera">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+      <button id="btnSettings" class="iconBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="canvasWrap">
+    <canvas id="gameCanvas"></canvas>
+    <div id="miniMap">
+      <canvas id="miniMapCanvas"></canvas>
+    </div>
+    <div id="compass">
+      <div id="compassNeedle"></div>
+      <div id="compassRose">N</div>
+    </div>
+  </main>
+  <footer id="bottomPanel">
+    <section id="panelCars" class="panelSection visible">
+      <div class="sectionHeader">
+        <h3 class="sectionTitle">Cars</h3>
+        <button id="btnCarDetails" class="sectionAction">Details</button>
+      </div>
+      <div id="carSelector">
+        <div id="cardRally" class="carCard" data-car="rally">
+          <canvas id="previewRally" class="carCardPreview"></canvas>
+          <span class="carCardName">Rally</span>
+          <div class="carCardStats"><span class="statPill">Spd 8</span><span class="statPill">Hdl 7</span><span class="statPill">Acc 8</span></div>
+        </div>
+        <div id="cardDrift" class="carCard" data-car="drift">
+          <canvas id="previewDrift" class="carCardPreview"></canvas>
+          <span class="carCardName">Drift</span>
+          <div class="carCardStats"><span class="statPill">Spd 7</span><span class="statPill">Hdl 9</span><span class="statPill">Acc 6</span></div>
+        </div>
+        <div id="cardBuggy" class="carCard" data-car="buggy">
+          <canvas id="previewBuggy" class="carCardPreview"></canvas>
+          <span class="carCardName">Buggy</span>
+          <div class="carCardStats"><span class="statPill">Spd 6</span><span class="statPill">Hdl 6</span><span class="statPill">Acc 9</span></div>
+        </div>
+        <div id="cardTruck" class="carCard" data-car="truck">
+          <canvas id="previewTruck" class="carCardPreview"></canvas>
+          <span class="carCardName">Truck</span>
+          <div class="carCardStats"><span class="statPill">Spd 5</span><span class="statPill">Hdl 5</span><span class="statPill">Acc 7</span></div>
+        </div>
+        <div id="cardFormula" class="carCard" data-car="formula">
+          <canvas id="previewFormula" class="carCardPreview"></canvas>
+          <span class="carCardName">Formula</span>
+          <div class="carCardStats"><span class="statPill">Spd 10</span><span class="statPill">Hdl 8</span><span class="statPill">Acc 9</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="panelControls" class="panelSection visible">
+      <div class="sectionHeader"><h3 class="sectionTitle">Controls</h3></div>
+      <div id="controlsHelp">
+        <div class="controlRow"><div class="controlKeys"><span class="key">W</span><span class="key">↑</span></div><span class="controlDesc">Throttle</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">S</span><span class="key">↓</span></div><span class="controlDesc">Brake/Reverse</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">A</span><span class="key">←</span></div><span class="controlDesc">Steer Left</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">D</span><span class="key">→</span></div><span class="controlDesc">Steer Right</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">Space</span></div><span class="controlDesc">Handbrake</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">Shift</span></div><span class="controlDesc">Boost</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">C</span></div><span class="controlDesc">Camera</span></div>
+        <div class="controlRow"><div class="controlKeys"><span class="key">Esc</span></div><span class="controlDesc">Pause</span></div>
+      </div>
+    </section>
+    <section id="panelTelemetry" class="panelSection visible">
+      <div class="sectionHeader"><h3 class="sectionTitle">Telemetry</h3></div>
+      <div id="telemetry">
+        <div class="telemetryGroup">
+          <div class="telemetryGroupTitle">Engine</div>
+          <div class="telemetryRow"><span class="telemetryLabel">Temp</span><span id="teleEngineTemp" class="telemetryValue">95°C</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Throttle</span><span id="teleThrottle" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Brake</span><span id="teleBrake" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Clutch</span><span id="teleClutch" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Boost</span><span id="teleBoost" class="telemetryValue">0%</span></div>
+        </div>
+        <div class="telemetryGroup">
+          <div class="telemetryGroupTitle">Chassis</div>
+          <div class="telemetryRow"><span class="telemetryLabel">Health</span><span id="teleChassisHealth" class="telemetryValue">100%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Weight</span><span id="teleWeight" class="telemetryValue">1.2t</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Roll</span><span id="teleRoll" class="telemetryValue">0.0°</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Pitch</span><span id="telePitch" class="telemetryValue">0.0°</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Yaw</span><span id="teleYaw" class="telemetryValue">0.0°</span></div>
+        </div>
+        <div class="telemetryGroup">
+          <div class="telemetryGroupTitle">Tires</div>
+          <div class="telemetryRow"><span class="telemetryLabel">Temp</span><span id="teleTireTemp" class="telemetryValue">85°C</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Slip FL</span><span id="teleSlipFL" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Slip FR</span><span id="teleSlipFR" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Slip RL</span><span id="teleSlipRL" class="telemetryValue">0%</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Slip RR</span><span id="teleSlipRR" class="telemetryValue">0%</span></div>
+        </div>
+        <div class="telemetryGroup">
+          <div class="telemetryGroupTitle">Session</div>
+          <div class="telemetryRow"><span class="telemetryLabel">Time</span><span id="teleSessionTime" class="telemetryValue">00:00.000</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Cur Lap</span><span id="teleCurLap" class="telemetryValue">--:--.---</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Last Lap</span><span id="teleLastLap" class="telemetryValue">--:--.---</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Delta</span><span id="teleDelta" class="telemetryValue">+0.000</span></div>
+          <div class="telemetryRow"><span class="telemetryLabel">Fuel</span><span id="teleFuel" class="telemetryValue">100%</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="panelSettings" class="panelSection visible">
+      <div class="sectionHeader"><h3 class="sectionTitle">Settings</h3></div>
+      <div id="settings">
+        <div class="settingRow">
+          <label class="settingLabel">Quality <span id="valQuality" class="settingValue">High</span></label>
+          <select id="selQuality" class="select"><option>Low</option><option>Medium</option><option selected>High</option><option>Ultra</option></select>
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">VSync <span id="valVsync" class="settingValue">On</span></label>
+          <div class="settingControl"><button id="togVsync" class="toggle on" aria-pressed="true"></button></div>
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">Mini-map <span id="valMinimap" class="settingValue">On</span></label>
+          <div class="settingControl"><button id="togMinimap" class="toggle on" aria-pressed="true"></button></div>
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">Telemetry <span id="valTelemetry" class="settingValue">On</span></label>
+          <div class="settingControl"><button id="togTelemetry" class="toggle on" aria-pressed="true"></button></div>
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">Particles <span id="valParticles" class="settingValue">50%</span></label>
+          <input id="sldParticles" class="slider" type="range" min="0" max="100" value="50">
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">AI Difficulty <span id="valAIDiff" class="settingValue">Medium</span></label>
+          <select id="selAIDiff" class="select"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option></select>
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">Volume <span id="valVolume" class="settingValue">80%</span></label>
+          <input id="sldVolume" class="slider" type="range" min="0" max="100" value="80">
+        </div>
+        <div class="settingRow">
+          <label class="settingLabel">Steer Sensitivity <span id="valSteerSens" class="settingValue">100%</span></label>
+          <input id="sldSteerSens" class="slider" type="range" min="50" max="200" value="100">
+        </div>
+      </div>
+    </section>
+    <div id="tabBar">
+      <button class="tabBtn active" data-tab="panelCars" aria-selected="true">Cars</button>
+      <button class="tabBtn" data-tab="panelControls" aria-selected="false">Controls</button>
+      <button class="tabBtn" data-tab="panelTelemetry" aria-selected="false">Telemetry</button>
+      <button class="tabBtn" data-tab="panelSettings" aria-selected="false">Settings</button>
+    </div>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
